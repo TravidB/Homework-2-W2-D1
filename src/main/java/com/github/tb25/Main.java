@@ -4,14 +4,79 @@ package com.github.tb25;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        int[] arr1 = {84, 3, 7,	1,	9,	6,	2,	5};
+        Main m = new Main();
+        m.lomutoPartition(arr1);
+        m.hoarePartition(arr1);
+    }
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+    public int[] lomutoPartition (int[] arr){
+
+        if(arr == null || arr.length < 2){
+            return arr;
         }
+
+        int i = -1;
+        int j = 0;
+        int pivot = arr.length-1;
+
+        while(j < arr.length-1){
+            if(arr[j] < arr[pivot]) {
+                i++;
+                int temp = arr[j];
+                arr[j] = arr[i];
+                arr[i] = temp;
+            }
+            j++;
+        }
+
+        int tempVal = arr[i+1];
+        arr[i+1] = arr[pivot];
+        arr[pivot] = tempVal;
+
+        for(int e : arr){
+            System.out.print(e+" ");
+        }
+
+        return arr;
+    }
+
+    public int[] hoarePartition (int[] arr){
+
+        if(arr == null || arr.length < 2){
+            return arr;
+        }
+
+
+        int low = 0;
+        int high = arr.length-2;
+        int pivot = arr.length-1;
+
+        while(low < high){
+            while(arr[low] < arr[pivot]){
+                low++;
+            }
+            while(arr[high] > arr[pivot]){
+                high--;
+            }
+
+            if(arr[low] > arr[pivot] && arr[high] < arr[pivot]){
+                int temp = arr[low];
+                arr[low] = arr[high];
+                arr[high] = temp;
+                low++;
+                high--;
+            }
+
+            int temp = arr[low];
+            arr[low] = arr[pivot];
+            arr[pivot] = temp;
+        }
+
+        for(int e : arr){
+            System.out.print(e+" ");
+        }
+
+        return arr;
     }
 }
